@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Note Application</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">📝</span><span>Quick-Note</span></div>
+      <span class="top-hint">Your thoughts, saved simply</span>
+    </header>
+
+    <section class="workspace">
+      <section class="editor-panel">
+        <div class="section-heading">
+          <div>
+            <h2 id="editorTitle">New Note</h2>
+            <p>Write something you want to remember.</p>
+          </div>
+          <span class="tiny-badge">PRIVATE NOTES</span>
+        </div>
+        <textarea id="noteInput" placeholder="Type your note here..." maxlength="5000"></textarea>
+        <div class="editor-footer">
+          <span id="charCount">0 / 5000</span>
+          <button class="save-btn" id="saveBtn">＋ Save Note</button>
+        </div>
+        <p id="status" class="status" aria-live="polite"></p>
+        <div class="flow">
+          <div class="flow-step"><span class="flow-icon">✍️</span><small>Write</small></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="flow-icon python">Py</span><small>Python Backend</small></div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-step"><span class="flow-icon database">▤</span><small>SQLite Database</small></div>
+        </div>
+      </section>
+
+      <section class="notes-panel">
+        <div class="section-heading notes-heading">
+          <div>
+            <h2>Your Saved Notes <span class="count" id="noteCount">0</span></h2>
+            <p>All your saved notes in one place.</p>
+          </div>
+          <button class="refresh-btn" id="refreshBtn" title="Refresh notes">↻</button>
+        </div>
+        <div id="notesList" class="notes-list">
+          <div class="empty-state"><span>📒</span><p>Loading your notes…</p></div>
+        </div>
+      </section>
+    </section>
+    <footer>Quick-Note <span>•</span> Simple notes, safely stored</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
